@@ -1,0 +1,41 @@
+{
+  "name": "markdown2pdf",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev --turbopack",
+    "build": "next build",
+    "start": "next start",
+    "lint": "next lint",
+    "lint:fix": "next lint --fix",
+    "analyze": "ANALYZE=true npm run build",
+    "export": "next build && next export",
+    "type-check": "tsc --noEmit",
+    "lighthouse": "lighthouse http://localhost:3000 --output html --output-path ./lighthouse-report.html",
+    "test:e2e": "echo 'E2E tests would go here'",
+    "sitemap": "node scripts/generate-sitemap.js",
+    "optimize": "npm run lint:fix && npm run build && npm run analyze"
+  },
+  "dependencies": {
+    "@headlessui/react": "^2.2.7",
+    "@monaco-editor/react": "^4.7.0",
+    "framer-motion": "^12.23.12",
+    "highlight.js": "^11.11.1",
+    "html2canvas": "^1.4.1",
+    "jspdf": "^3.0.1",
+    "lucide-react": "^0.539.0",
+    "marked": "^16.1.2",
+    "next": "15.4.6",
+    "puppeteer": "^24.16.1",
+    "react": "19.1.0",
+    "react-dom": "19.1.0",
+    "react-dropzone": "^14.3.8"
+  },
+  "devDependencies": {
+    "@eslint/eslintrc": "^2.1.4",
+    "@tailwindcss/postcss": "^4",
+    "eslint": "^8.57.0",
+    "eslint-config-next": "15.4.6",
+    "tailwindcss": "^4"
+  }
+}

@@ -1,0 +1,194 @@
+@import "tailwindcss";
+
+/* Tailwind CSS 4 Theme Configuration - Marineblau/Gold Palette */
+@theme {
+  --color-primary-50: #f4f7fa;
+  --color-primary-100: #e8eff6;
+  --color-primary-200: #d1dfed;
+  --color-primary-300: #a8c2db;
+  --color-primary-400: #789cc5;
+  --color-primary-500: #193559;
+  --color-primary-600: #2a4a6b;
+  --color-primary-700: #1f3b54;
+  --color-primary-800: #162c42;
+  --color-primary-900: #0d1d30;
+  
+  --color-gold-50: #fffbf0;
+  --color-gold-100: #fff6e0;
+  --color-gold-200: #feedc0;
+  --color-gold-300: #fdd955;
+  --color-gold-400: #e8b547;
+  --color-gold-500: #c99412;
+  --color-gold-600: #b8830e;
+  --color-gold-700: #9a6b0b;
+  --color-gold-800: #805608;
+  --color-gold-900: #6b4606;
+  
+  --font-sans: -apple-system, BlinkMacSystemFont, Inter, system-ui, sans-serif;
+  --font-mono: SF Mono, Monaco, Inconsolata, Roboto Mono, monospace;
+  
+  --shadow-apple: 0 4px 16px rgb(0 0 0 / 0.1);
+  --shadow-apple-lg: 0 8px 32px rgb(0 0 0 / 0.12);
+  
+  --ease-apple: cubic-bezier(0.4, 0.0, 0.2, 1);
+  --ease-apple-smooth: cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  
+  --animate-fade-in: fadeIn 0.5s ease-out;
+  --animate-fade-in-up: fadeInUp 0.6s ease-out;
+  --animate-bounce-gentle: bounceGentle 2s infinite;
+  
+  @keyframes fadeIn {
+    0% { opacity: 0; }
+    100% { opacity: 1; }
+  }
+  
+  @keyframes fadeInUp {
+    0% { opacity: 0; transform: translateY(20px); }
+    100% { opacity: 1; transform: translateY(0); }
+  }
+  
+  @keyframes bounceGentle {
+    0%, 100% { transform: translateY(-5px); }
+    50% { transform: translateY(0); }
+  }
+}
+
+/* Marineblau/Gold CSS variables */
+:root {
+  --background: 255 255 255; /* #FFFFFF - Reines Weiß */
+  --foreground: 45 55 72; /* #2D3748 - Primärtext */
+  --primary: 25 53 89; /* #193559 - Marineblau */
+  --primary-foreground: 255 255 255;
+  --secondary: 243 244 246;
+  --secondary-foreground: 45 55 72;
+  --muted: 248 249 250;
+  --muted-foreground: 113 128 150; /* #718096 - Sekundärtext */
+  --accent: 255 255 255; /* #FFFFFF - Weiß als Akzent */
+  --accent-foreground: 25 53 89; /* Marineblau als Akzent-Text */
+  --destructive: 239 68 68;
+  --destructive-foreground: 255 255 255;
+  --border: 229 231 235;
+  --input: 229 231 235;
+  --ring: 25 53 89; /* Marineblau für Focus */
+  --radius: 0.5rem;
+}
+
+.dark {
+  --background: 10 10 10;
+  --foreground: 237 237 237;
+  --primary: 56 189 248;
+  --primary-foreground: 12 74 110;
+  --secondary: 31 41 55;
+  --secondary-foreground: 243 244 246;
+  --muted: 17 24 39;
+  --muted-foreground: 156 163 175;
+  --accent: 17 24 39;
+  --accent-foreground: 240 249 255;
+  --destructive: 220 38 38;
+  --destructive-foreground: 255 255 255;
+  --border: 55 65 81;
+  --input: 55 65 81;
+  --ring: 56 189 248;
+}
+
+/* Apple-inspired base styles */
+* {
+  border-color: hsl(var(--border));
+}
+
+body {
+  background: hsl(var(--background));
+  color: hsl(var(--foreground));
+  font-family: -apple-system, BlinkMacSystemFont, 'Inter', system-ui, sans-serif;
+  font-feature-settings: 'rlig' 1, 'calt' 1;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+/* Apple-inspired scroll behavior */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Glass morphism utility */
+.glass {
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+}
+
+.glass-dark {
+  background: rgba(0, 0, 0, 0.1);
+  backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+/* Marineblau/Gold button styles */
+.btn-primary {
+  @apply bg-gold-500 hover:bg-gold-600 text-white font-medium px-6 py-3 rounded-xl transition-all duration-300 shadow-lg hover:shadow-xl active:scale-95;
+  transition-timing-function: cubic-bezier(0.4, 0.0, 0.2, 1);
+  background-color: #C99412; /* Gold für CTAs */
+  box-shadow: 0 4px 16px rgba(201, 148, 18, 0.2);
+}
+
+.btn-primary:hover {
+  background-color: #b8830e; /* Gold-600 */
+  box-shadow: 0 8px 32px rgba(201, 148, 18, 0.3);
+}
+
+.btn-secondary {
+  @apply bg-white hover:bg-gray-50 text-gray-900 font-medium px-6 py-3 rounded-xl border border-gray-200 transition-all duration-300 shadow-sm hover:shadow-md active:scale-95;
+  transition-timing-function: cubic-bezier(0.4, 0.0, 0.2, 1);
+}
+
+/* Marineblau focus states */
+.focus-ring {
+  @apply focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-offset-white;
+  --tw-ring-color: #193559; /* Marineblau für Focus */
+}
+
+/* Apple-inspired animations */
+.animate-fade-in {
+  animation: fadeIn 0.5s ease-out;
+}
+
+.animate-fade-in-up {
+  animation: fadeInUp 0.6s ease-out;
+}
+
+.animate-bounce-gentle {
+  animation: bounceGentle 2s infinite;
+}
+
+/* Monaco editor custom styles */
+.monaco-editor {
+  border-radius: 12px !important;
+}
+
+/* Custom scrollbar for Apple feel */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(0, 0, 0, 0.2);
+  border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(0, 0, 0, 0.3);
+}
+
+.dark ::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.2);
+}
+
+.dark ::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.3);
+}
